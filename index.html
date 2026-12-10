@@ -3,214 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>V-TEC · Encuentra qué auto de segunda mano te conviene</title>
-  <meta name="description" content="Responde 3 pasos y V-TEC te dice qué autos de segunda mano encajan con tu necesidad y tu presupuesto en soles.">
-  <link rel="icon" href="../favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css">
+  <title>Conecta Parques - Pantalla 1</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="app">
 
-  <!-- HU-19 Navegación principal -->
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="V-TEC, ir al inicio">
-      <!-- Reemplazar por el logotipo del equipo -->
-      <img src="../assets/images/logo.png" alt="Logotipo de V-TEC" width="48" height="48">
-      <span>V-TEC</span>
-    </a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menú</button>
-    <nav id="nav" aria-label="Principal">
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#nosotros">Quiénes somos</a>
-      <a href="#diagnostico">Diagnóstico</a>
-      <a href="#faq">Preguntas</a>
-      <a href="#contacto">Contacto</a>
+    <header>
+      <h1>Conecta Parques</h1>
+    </header>
+
+    <main>
+      <!-- Sistema de búsqueda: buscador con filtros -->
+      <input class="buscador" type="search" placeholder="Buscar cancha, parque o ruta">
+      <div class="filtros">
+        <button class="filtro">Disponible hoy</button>
+        <button class="filtro">Deporte</button>
+        <button class="filtro">Distancia</button>
+        <button class="filtro">Horario</button>
+      </div>
+
+      <!-- Simulación de IA con control del usuario -->
+      <h2>Sugerido para ti</h2>
+      <div class="tarjeta" id="tarjeta-ia">
+        <span class="sim-ia">Simulación de IA</span>
+        <p>Hoy a las 7 pm la cancha del Parque Zonal suele estar libre.</p>
+        <p id="porque" class="mensaje">Dato: en los últimos 4 martes estuvo libre a esa hora.</p>
+        <button class="btn sec" onclick="mostrar('porque')">¿Por qué me sugieres esto?</button>
+        <button class="btn sec" onclick="ocultar('tarjeta-ia')">No me interesa</button>
+        <button class="btn sec" onclick="ocultar('tarjeta-ia')">Desactivar sugerencias</button>
+      </div>
+
+      <!-- Objetos: tarjetas de espacios con atributos -->
+      <h2>Espacios cerca de ti</h2>
+
+      <div class="tarjeta">
+        <h3>Cancha Parque Zonal</h3>
+        <span class="etiqueta">Libre ahora · A 10 min · Gratis</span><br>
+        <button class="btn" onclick="reservar('Cancha Parque Zonal')">Reservar</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Ciclovía Av. Central</h3>
+        <span class="etiqueta">Libre ahora · A 5 min · Gratis</span><br>
+        <button class="btn" onclick="reservar('Ciclovía Av. Central')">Reservar</button>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Losa deportiva La Alameda</h3>
+        <span class="etiqueta">Desde las 6 pm · A 15 min · S/ 10</span><br>
+        <button class="btn" onclick="reservar('Losa deportiva La Alameda')">Reservar</button>
+      </div>
+
+      <!-- Visibilidad del estado: confirmación de reserva -->
+      <div id="confirmacion" class="mensaje">
+        <strong>Reserva confirmada</strong><br>
+        <span id="detalle"></span><br>
+        Código: <strong>CP-2048</strong><br>
+        <button class="btn sec" onclick="ocultar('confirmacion')">Cancelar reserva</button>
+      </div>
+    </main>
+
+    <!-- Menú inferior (igual en las 3 pantallas) -->
+    <nav>
+      <a href="index.html" class="activo">Pantalla 1</a>
+      <a href="pantalla2.html">Pantalla 2</a>
+      <a href="pantalla3.html">Pantalla 3</a>
     </nav>
-  </header>
 
-  <main id="main">
-    <!-- HU-21 Inicio del diagnóstico -->
-    <section id="inicio" class="hero">
-      <h1>Elige tu auto usado sin saber de mecánica</h1>
-      <p>Cuéntanos qué necesitas y cuánto tienes. V-TEC te dice qué modelos encajan y qué tendrías que ceder.</p>
-      <a class="btn btn-primary" href="#diagnostico" id="startBtn">Empezar mi diagnóstico</a>
-    </section>
+  </div>
 
-    <hr>
-    <!-- HU-22 Cómo funciona -->
-    <section id="como-funciona">
-      <h2>Cómo funciona</h2>
-      <ol class="steps-info">
-        <li><strong>Dinos qué buscas.</strong> Tipo de auto y tu situación.</li>
-        <li><strong>Elige hasta 3 prioridades.</strong> Por ejemplo comodidad, ahorro o carga.</li>
-        <li><strong>Ingresa tu presupuesto en soles.</strong> V-TEC calcula la compatibilidad y te muestra los modelos.</li>
-      </ol>
-      <p class="note">V-TEC no vende autos ni intermedia compras: solo te orienta antes de buscar en los portales.</p>
-    </section>
-
-    <hr>
-    <!-- Wizard: HU-01 a 18, 26, 40 -->
-    <section id="diagnostico" aria-labelledby="wizTitle">
-      <h2 id="wizTitle">Tu diagnóstico</h2>
-
-      <!-- HU-05 progreso -->
-      <div class="progress" id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Progreso del diagnóstico">
-        <span id="progressText">Paso 1 de 3</span>
-        <div class="bar"><div id="progressFill"></div></div>
-      </div>
-      <button class="btn btn-text" id="resetBtn" type="button">Reiniciar diagnóstico</button> <!-- HU-40 -->
-
-      <!-- Paso 1 -->
-      <div class="step" id="step1" data-step="1">
-        <fieldset> <!-- HU-02 -->
-          <legend>¿Cuál es tu situación?</legend>
-          <label class="choice"><input type="radio" name="segmento" value="primerizo"> Es mi primer auto</label>
-          <label class="choice"><input type="radio" name="segmento" value="recambio"> Quiero cambiar o mejorar el que tengo</label>
-          <label class="choice"><input type="radio" name="segmento" value="operativo"> Lo necesito para trabajar</label>
-        </fieldset>
-
-        <fieldset id="usoField" hidden> <!-- HU-03 condicional -->
-          <legend>¿Qué uso le darás?</legend>
-          <label class="choice"><input type="radio" name="uso" value="urbano"> Urbano ligero</label>
-          <label class="choice"><input type="radio" name="uso" value="carga"> Carga y rutas exigentes</label>
-        </fieldset>
-
-        <fieldset> <!-- HU-01 -->
-          <legend>¿Qué tipo de carrocería necesitas?</legend>
-          <div class="grid" id="carroceriaGrid">
-            <label class="card-choice"><input type="radio" name="carroceria" value="Hatchback"> Hatchback</label>
-            <label class="card-choice"><input type="radio" name="carroceria" value="Sedán"> Sedán</label>
-            <label class="card-choice"><input type="radio" name="carroceria" value="SUV"> SUV</label>
-            <label class="card-choice"><input type="radio" name="carroceria" value="Pickup"> Pickup</label>
-          </div>
-        </fieldset>
-        <p class="error" id="err1" role="alert" hidden></p>
-        <div class="actions"><button class="btn btn-primary" type="button" data-next="2">Continuar</button></div>
-      </div>
-
-      <!-- Paso 2 -->
-      <div class="step" id="step2" data-step="2" hidden>
-        <fieldset>
-          <legend>Elige entre 1 y 3 prioridades</legend> <!-- HU-06 / 07 / 08 / 47 -->
-          <div class="grid" id="prioGrid"></div> <!-- JS renderiza las 5 tarjetas -->
-        </fieldset>
-        <p id="prioCount" aria-live="polite">0 de 3 elegidas</p>
-        <p class="confirm" id="prioConfirm" aria-live="polite"></p> <!-- HU-09 resumen -->
-        <p class="error" id="err2" role="alert" hidden></p>
-        <div class="actions">
-          <button class="btn btn-text" type="button" data-prev="1">Volver</button> <!-- HU-04 -->
-          <button class="btn btn-primary" type="button" data-next="3">Confirmar y continuar</button>
-        </div>
-      </div>
-
-      <!-- Paso 3 -->
-      <div class="step" id="step3" data-step="3" hidden>
-        <label for="presupuesto">¿Cuánto puedes invertir? (en soles)</label> <!-- HU-10 -->
-        <input id="presupuesto" type="number" inputmode="numeric" min="10000" max="150000" step="500" placeholder="Ej. 40000" aria-describedby="margenInfo err3">
-        <p class="note" id="margenInfo">Buscamos autos hasta un 10 % por encima de tu monto, por si el precio se negocia. <!-- HU-18 --></p>
-        <p class="error" id="err3" role="alert" hidden></p>
-        <div class="actions">
-          <button class="btn btn-text" type="button" data-prev="2">Volver</button>
-          <button class="btn btn-primary" type="button" id="calcBtn">Ver mi diagnóstico</button>
-        </div>
-      </div>
-
-      <!-- HU-26 carga -->
-      <div id="loading" hidden role="status" aria-live="polite">
-        <div class="spinner" aria-hidden="true"></div>
-        <p>Calculando tu compatibilidad…</p>
-      </div>
-    </section>
-
-    <hr>
-    <!-- Resultados: HU-12, 13, 14, 17, 31, 39, 42 -->
-    <section id="resultados" aria-labelledby="resTitle" hidden>
-      <h2 id="resTitle">Tu diagnóstico</h2>
-      <p id="resumen"></p>
-      <div class="aviso" id="avisoCeder" role="note" hidden></div> <!-- HU-13 -->
-      <div class="empty" id="vacio" hidden> <!-- HU-17 -->
-        <p id="vacioMsg"></p>
-      </div>
-      <div class="grid results" id="resGrid"></div>
-      <div class="actions">
-        <button class="btn btn-secondary" type="button" id="compareBtn" disabled>Comparar 2 modelos</button> <!-- HU-31 -->
-        <button class="btn btn-text" type="button" id="editPrioBtn">Editar prioridades</button> <!-- HU-14 -->
-      </div>
-      <div id="comparador" hidden></div>
-    </section>
-
-    <hr>
-    <!-- QUIÉNES SOMOS (HU-38, reserva) -->
-    <section id="nosotros">
-      <h2>Quiénes somos</h2>
-      <img src="../assets/images/nosotros.jpg" alt="Equipo de Taggle Inc." width="450">
-      <p>Somos Taggle Inc., un equipo de estudiantes de Ingeniería de Software de la UPC.</p>
-      <h3>Nuestra misión</h3>
-      <p>Reducir la asimetría de información al comprar un auto usado, traduciendo lo que necesitas en criterios técnicos claros.</p>
-      <h3>Nuestra visión</h3>
-      <p>Que nadie compre un auto inadecuado por falta de información.</p>
-    </section>
-    <hr>
-    <!-- HU-41 FAQ (details con el mismo name = abre uno y cierra el otro) -->
-    <section id="faq">
-      <h2>Preguntas frecuentes</h2>
-      <details name="faq"><summary>¿V-TEC vende autos directamente?</summary><p>No. V-TEC te orienta sobre qué modelo te conviene; la compra la haces en los portales o con vendedores.</p></details>
-      <details name="faq"><summary>¿Tiene algún costo usar V-TEC?</summary><p>No. El diagnóstico es gratuito y no pedimos datos bancarios.</p></details>
-      <details name="faq"><summary>¿De dónde salen los precios y consumos?</summary><p>De una base de datos referencial de modelos frecuentes en el mercado peruano de segunda mano. Siempre confirma el precio real antes de comprar.</p></details>
-    </section>
-
-    <hr>
-    <!-- HU-20 Contacto -->
-    <section id="contacto">
-      <h2>¿Tienes una consulta?</h2>
-      <form id="contactForm" novalidate>
-        <label for="cNombre">Nombre completo</label>
-        <input id="cNombre" name="nombre" type="text" autocomplete="name" required>
-        <span class="error" id="eNombre" role="alert"></span>
-
-        <label for="cCorreo">Correo electrónico</label>
-        <input id="cCorreo" name="correo" type="email" autocomplete="email" required>
-        <span class="error" id="eCorreo" role="alert"></span>
-
-        <label for="cMensaje">Mensaje</label>
-        <textarea id="cMensaje" name="mensaje" rows="4" required></textarea>
-        <span class="error" id="eMensaje" role="alert"></span>
-
-        <button class="btn btn-primary" type="submit">Enviar consulta</button>
-        <p class="ok" id="contactOk" role="status" hidden>Recibimos tu consulta. Te responderemos por correo.</p>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    <h2>Contacto y redes sociales</h2>
-    <p>Correo: contacto@vtec.example</p>
-    <p><a href="https://www.facebook.com/">Facebook</a> | <a href="https://www.instagram.com/">Instagram</a> | <a href="https://www.youtube.com/">YouTube</a></p>
-    <p>&copy; 2026 V-TEC · Taggle Inc. UPC, HCI for UX Design (1ASI0784)</p>
-  </footer>
-
-  <!-- Ficha de detalle (HU-15, 16, 43, 44) y confirmación de reinicio (HU-40) -->
-  <dialog id="fichaDialog" aria-labelledby="fichaTitulo">
-    <button class="btn btn-text" type="button" id="fichaCerrar" aria-label="Cerrar ficha">Cerrar</button>
-    <div id="fichaBody"></div>
-  </dialog>
-
-  <dialog id="resetDialog" aria-labelledby="resetTitulo">
-    <h2 id="resetTitulo">¿Reiniciar el diagnóstico?</h2>
-    <p>Se borrarán tus selecciones y volverás al paso 1.</p>
-    <div class="actions">
-      <button class="btn btn-secondary" type="button" id="resetNo">Cancelar</button>
-      <button class="btn btn-primary" type="button" id="resetSi">Reiniciar</button>
-    </div>
-  </dialog>
-
-  <!-- Toast HU-39 -->
-  <div id="toast" role="status" aria-live="polite" hidden></div>
-
-  <script src="../js/data.js"></script>
-  <script src="../js/main.js"></script>
+  <script>
+    function mostrar(id) { document.getElementById(id).classList.add('visible'); }
+    function ocultar(id) {
+      var el = document.getElementById(id);
+      el.classList.remove('visible');
+      if (id === 'tarjeta-ia') { el.style.display = 'none'; }
+    }
+    function reservar(nombre) {
+      document.getElementById('detalle').textContent = nombre;
+      mostrar('confirmacion');
+    }
+  </script>
 </body>
 </html>

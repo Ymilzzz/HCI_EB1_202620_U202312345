@@ -1,0 +1,126 @@
+/* Paleta 60-30-10 */
+:root {
+  --dominante: #F7F5EF;   /* 60% fondo */
+  --secundario: #2E7D4F;  /* 30% encabezado, tarjetas, menú */
+  --acento: #F28C28;      /* 10% botones de acción y alertas */
+  --texto: #1d2b22;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  color: var(--texto);
+  background: #dfe6e0;
+}
+
+/* Marco tipo celular */
+.app {
+  max-width: 420px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--dominante);
+  padding-bottom: 80px;
+  position: relative;
+}
+
+header {
+  background: var(--secundario);
+  color: #fff;
+  padding: 18px 16px;
+}
+header h1 { margin: 0; font-size: 1.3rem; }
+
+main { padding: 16px; }
+h2 { font-size: 1.1rem; margin: 20px 0 10px; }
+
+/* Buscador y filtros */
+.buscador {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid var(--secundario);
+  border-radius: 8px;
+}
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.filtro {
+  background: #fff;
+  border: 2px solid var(--secundario);
+  color: var(--secundario);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Tarjetas */
+.tarjeta {
+  background: #fff;
+  border-left: 6px solid var(--secundario);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.tarjeta h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.etiqueta { font-size: 0.85rem; color: var(--secundario); font-weight: 600; }
+.sim-ia {
+  display: inline-block;
+  background: var(--secundario);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+/* Botones: acento para acciones principales */
+.btn {
+  background: var(--acento);
+  color: #1d1d1d;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 6px 6px 0 0;
+}
+.btn.sec {
+  background: #fff;
+  color: var(--secundario);
+  border: 2px solid var(--secundario);
+}
+
+/* Mensajes */
+.mensaje {
+  display: none;
+  background: #fff3e3;
+  border: 2px solid var(--acento);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 10px 0;
+}
+.mensaje.visible { display: block; }
+
+/* Menú inferior */
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  background: var(--secundario);
+}
+nav a {
+  flex: 1;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  padding: 16px 4px;
+  font-size: 0.95rem;
+}
+nav a.activo { background: #24633e; font-weight: 700; }
